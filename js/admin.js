@@ -197,6 +197,24 @@ document.addEventListener('DOMContentLoaded', () => {
     return 'assets/images/projects/project-1.svg';
   }
 
+  // Only allow http(s) links for demoUrl/githubUrl. Blocks javascript:, data:,
+  // vbscript:, and any other scheme that could execute when a link is clicked.
+  function sanitizeLinkUrl(url) {
+    const trimmed = String(url || '').trim();
+    if (!trimmed) return '';
+    try {
+      // Base is irrelevant for absolute http(s) URLs; relative paths are
+      // rejected on purpose since demo/GitHub links should always be absolute.
+      const parsed = new URL(trimmed);
+      if (parsed.protocol === 'http:' || parsed.protocol === 'https:') {
+        return parsed.href;
+      }
+    } catch (_) {
+      // Not a valid absolute URL
+    }
+    return '';
+  }
+
   function showToast(msg, duration = 3400) {
     if (!cmsToast) return;
     cmsToast.textContent = msg;
@@ -623,8 +641,8 @@ document.addEventListener('DOMContentLoaded', () => {
               </div>
               <span class="cms-row-info-pill">${featuresCount} fitur</span>
               <span class="cms-row-links">
-                ${proj.demoUrl ? `<a href="${escapeHtml(proj.demoUrl)}" target="_blank" rel="noopener noreferrer">Demo ↗</a>` : ''}
-                ${proj.githubUrl ? `<a href="${escapeHtml(proj.githubUrl)}" target="_blank" rel="noopener noreferrer">GitHub ↗</a>` : ''}
+                ${sanitizeLinkUrl(proj.demoUrl) ? `<a href="${escapeHtml(sanitizeLinkUrl(proj.demoUrl))}" target="_blank" rel="noopener noreferrer">Demo ↗</a>` : ''}
+                ${sanitizeLinkUrl(proj.githubUrl) ? `<a href="${escapeHtml(sanitizeLinkUrl(proj.githubUrl))}" target="_blank" rel="noopener noreferrer">GitHub ↗</a>` : ''}
               </span>
             </div>
           </div>
@@ -1115,13 +1133,25 @@ document.addEventListener('DOMContentLoaded', () => {
     const description = fieldDescription.value.trim();
     const fullDescription = fieldFullDescription.value.trim() || description;
     const highlights = fieldHighlights.value.trim();
-    const demoUrl = fieldDemoUrl.value.trim();
-    const githubUrl = fieldGithubUrl.value.trim();
+    const demoUrlRaw = fieldDemoUrl.value.trim();
+    const githubUrlRaw = fieldGithubUrl.value.trim();
     const features = state.editorFeatures.map(f => f.trim()).filter(Boolean);
     const techStack = [...state.editorTechStack];
 
     if (!title || !description) {
       showToast('Judul dan deskripsi singkat wajib diisi.');
+      return null;
+    }
+
+    const demoUrl = sanitizeLinkUrl(demoUrlRaw);
+    if (demoUrlRaw && !demoUrl) {
+      showToast('Link Demo tidak valid. Gunakan URL http:// atau https:// yang lengkap.');
+      return null;
+    }
+
+    const githubUrl = sanitizeLinkUrl(githubUrlRaw);
+    if (githubUrlRaw && !githubUrl) {
+      showToast('Link GitHub tidak valid. Gunakan URL http:// atau https:// yang lengkap.');
       return null;
     }
 
