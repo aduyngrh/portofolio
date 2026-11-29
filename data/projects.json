@@ -1,7 +1,23 @@
 {
   "version": 1,
-  "updatedAt": "2026-11-27T07:45:00.000Z",
+  "updatedAt": "2026-11-29T11:59:30.722Z",
   "projects": [
+    {
+      "id": "company-profile",
+      "title": "Company Profile",
+      "category": "web",
+      "categoryLabel": "Web Application",
+      "description": "Tentang Profile dari PT.PIONIR PEMOEDA BERDIKARA (Photomatics Group)",
+      "fullDescription": "Tentang Profile dari PT.PIONIR PEMOEDA BERDIKARA (Photomatics Group)",
+      "features": [],
+      "techStack": [
+        "LARAVEL"
+      ],
+      "image": "assets/images/projects/company-profile-sb1vw.png",
+      "demoUrl": "https://photomatics.id/",
+      "githubUrl": "",
+      "highlights": ""
+    },
     {
       "id": "nexus-commerce",
       "title": "Nexus Commerce - E-Commerce Platform Modern",
