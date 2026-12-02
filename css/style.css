@@ -901,8 +901,8 @@ body {
 }
 
 .tech-logo-item:hover {
-  color: var(--accent-primary);
   border-color: var(--border-light);
+  border-color: color-mix(in srgb, var(--brand-color, var(--accent-primary)) 45%, transparent);
   background: var(--bg-card-hover);
   transform: translateY(-3px);
 }
@@ -913,6 +913,15 @@ body {
   display: flex;
   align-items: center;
   justify-content: center;
+  color: var(--brand-color, var(--text-primary));
+}
+
+[data-theme="light"] .tech-logo-item[data-tech="React"] .tech-logo-svg {
+  color: #087ea4;
+}
+
+[data-theme="light"] .tech-logo-item[data-tech="Linux"] .tech-logo-svg {
+  color: #ca8a04;
 }
 
 .tech-logo-svg svg {
