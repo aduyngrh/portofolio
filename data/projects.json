@@ -1,13 +1,13 @@
 {
   "version": 1,
-  "updatedAt": "2026-11-29T11:59:30.722Z",
+  "updatedAt": "2026-12-02T04:59:05.842Z",
   "projects": [
     {
       "id": "company-profile",
       "title": "Company Profile",
       "category": "web",
       "categoryLabel": "Web Application",
-      "description": "Tentang Profile dari PT.PIONIR PEMOEDA BERDIKARA (Photomatics Group)",
+      "description": "Tentang Profile dari PT.PIONIR PEMOEDA BERDIKARA (Photomatics Group) disini saya hanya membuat UI nya saja",
       "fullDescription": "Tentang Profile dari PT.PIONIR PEMOEDA BERDIKARA (Photomatics Group)",
       "features": [],
       "techStack": [
