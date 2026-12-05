@@ -4,11 +4,11 @@
   "projects": [
     {
       "id": "company-profile",
-      "title": "Company Profile",
+      "title": "Photomatics Group — Company Profile",
       "category": "web",
-      "categoryLabel": "Web Application",
-      "description": "Tentang Profile dari PT.PIONIR PEMOEDA BERDIKARA (Photomatics Group) disini saya hanya membuat UI nya saja",
-      "fullDescription": "Tentang Profile dari PT.PIONIR PEMOEDA BERDIKARA (Photomatics Group)",
+      "categoryLabel": "Website Perusahaan",
+      "description": "Pengerjaan antarmuka website profil Photomatics Group (PT Pionir Pemoeda Berdikara).",
+      "fullDescription": "Kontribusi saya pada website profil Photomatics Group berfokus pada pengerjaan antarmuka (UI).",
       "features": [],
       "techStack": [
         "LARAVEL"

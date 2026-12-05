@@ -768,6 +768,35 @@ document.addEventListener('DOMContentLoaded', () => {
   // ==========================================
   // 17. INTERSECTION OBSERVER FOR ANIMATIONS
   // ==========================================
+  // Wrap heading words without replacing inline emphasis or changing the text.
+  if (!window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+    document.querySelectorAll('.section-header .section-title, .hero-title').forEach(title => {
+      const revealGroup = title.closest('.reveal-on-scroll');
+      if (!revealGroup) return;
+      revealGroup.classList.add('text-reveal-group');
+      const walker = document.createTreeWalker(title, NodeFilter.SHOW_TEXT);
+      const textNodes = [];
+      while (walker.nextNode()) textNodes.push(walker.currentNode);
+      let index = 0;
+      textNodes.forEach(textNode => {
+        const fragment = document.createDocumentFragment();
+        textNode.textContent.split(/(\s+)/).forEach(part => {
+          if (!part) return;
+          if (/^\s+$/.test(part)) {
+            fragment.append(part);
+            return;
+          }
+          const word = document.createElement('span');
+          word.className = 'reveal-word';
+          word.style.setProperty('--word-delay', `${Math.min(index++, 12) * 19}ms`);
+          word.textContent = part;
+          fragment.append(word);
+        });
+        textNode.replaceWith(fragment);
+      });
+    });
+  }
+
   const observerOptions = {
     threshold: 0.15,
     rootMargin: '0px 0px -40px 0px'
