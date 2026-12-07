@@ -13,7 +13,6 @@ Website portofolio pribadi untuk menampilkan profil, keahlian, pengalaman, dan p
 - Modal detail proyek.
 - Command palette untuk navigasi cepat.
 - Resume/CV dengan opsi cetak atau simpan sebagai PDF.
-- Live playground untuk mencoba beberapa properti CSS.
 - Efek suara opsional menggunakan Web Audio API.
 - Tombol salin email dan tautan WhatsApp.
 - Scroll progress dan tombol kembali ke atas.
