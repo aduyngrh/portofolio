@@ -1146,118 +1146,6 @@ body {
 }
 
 /* ==========================================================================
-   PLAYGROUND SECTION — SURFACE STUDIO
-   ========================================================================== */
-.playground-section {
-  padding: 6rem 0;
-  border-bottom: 1px solid var(--border-color);
-}
-
-.playground-card {
-  background: var(--bg-card);
-  border: 1px solid var(--border-color);
-  border-radius: var(--radius-lg);
-  padding: 2.5rem;
-}
-
-.playground-grid {
-  display: grid;
-  grid-template-columns: 0.9fr 1.1fr;
-  gap: 3rem;
-  align-items: center;
-}
-
-.playground-controls {
-  display: flex;
-  flex-direction: column;
-  gap: 1.35rem;
-}
-
-.control-group {
-  display: flex;
-  flex-direction: column;
-  gap: 0.5rem;
-}
-
-.control-label {
-  font-size: 0.85rem;
-  font-weight: 600;
-  color: var(--text-secondary);
-  display: flex;
-  justify-content: space-between;
-}
-
-.control-val {
-  font-family: var(--font-mono);
-  font-size: 0.8rem;
-  color: var(--accent-primary);
-}
-
-.control-slider {
-  width: 100%;
-  accent-color: var(--accent-primary);
-  cursor: pointer;
-}
-
-.playground-preview-box {
-  background: var(--bg-secondary);
-  border: 1px solid var(--border-color);
-  border-radius: var(--radius-md);
-  padding: 2.5rem 2rem;
-  min-height: 290px;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-}
-
-.demo-interactive-card {
-  padding: 1.75rem 2rem;
-  text-align: center;
-  background: var(--bg-card);
-  border: 1px solid var(--border-light);
-  border-radius: 16px;
-  width: 100%;
-  max-width: 340px;
-}
-
-.demo-card-eyebrow {
-  font-size: 0.72rem;
-  font-weight: 600;
-  text-transform: uppercase;
-  letter-spacing: 0.08em;
-  color: var(--accent-primary);
-  margin-bottom: 0.45rem;
-}
-
-.demo-card-title {
-  font-size: 1.15rem;
-  font-weight: 700;
-  color: var(--text-primary);
-  margin-bottom: 0.35rem;
-}
-
-.demo-card-desc {
-  font-size: 0.84rem;
-  color: var(--text-secondary);
-  margin-bottom: 1.1rem;
-  line-height: 1.5;
-}
-
-.playground-code-pre {
-  font-family: var(--font-mono);
-  font-size: 0.72rem;
-  text-align: left;
-  background: var(--bg-primary);
-  padding: 0.85rem 1rem;
-  border-radius: var(--radius-sm);
-  border: 1px solid var(--border-color);
-  color: var(--text-secondary);
-  overflow-x: auto;
-  white-space: pre-wrap;
-  word-break: break-word;
-}
-
-/* ==========================================================================
    SERVICES & WORKFLOW SECTION
    ========================================================================== */
 .services-section {
@@ -1874,8 +1762,7 @@ textarea.form-control {
     gap: 2.75rem;
   }
   .about-grid,
-  .contact-grid,
-  .playground-grid {
+  .contact-grid {
     grid-template-columns: 1fr;
     gap: 2rem;
   }
@@ -2098,7 +1985,6 @@ textarea.form-control {
   .about-section,
   .skills-section,
   .projects-section,
-  .playground-section,
   .testimonials-section,
   .contact-section {
     padding: 3.5rem 0;
@@ -2116,7 +2002,6 @@ textarea.form-control {
   .about-card,
   .timeline-box,
   .skill-category-card,
-  .playground-card,
   .testimonial-card,
   .contact-form-card {
     padding: 1.4rem 1.2rem;
@@ -2164,15 +2049,6 @@ textarea.form-control {
   }
   .project-actions .btn {
     width: 100%;
-  }
-
-  .playground-preview-box {
-    padding: 1.25rem 0.75rem;
-    min-height: auto;
-  }
-
-  .demo-interactive-card {
-    padding: 1.25rem 1rem;
   }
 
   .contact-section {
@@ -2276,37 +2152,52 @@ textarea.form-control {
 .profile-stack-note { color: var(--text-secondary); }
 .profile-card-footer { flex-wrap: wrap; }
 
-.projects-section .projects-grid { gap: clamp(1rem, 2.5vw, 1.75rem); }
-.projects-section .project-card { min-width: 0; }
-.projects-section .project-content { padding: clamp(1.15rem, 2.4vw, 1.85rem); }
-.projects-section .project-title { font-size: clamp(1.2rem, 2vw, 1.45rem); }
-.projects-section .project-actions { flex-wrap: wrap; }
-.projects-section .project-thumbnail img { object-position: top center; }
-.projects-section [data-id="company-profile"] { border-color: var(--accent-primary); }
+/* Compact project gallery: every project uses the same card layout. */
+.projects-section .projects-grid {
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: clamp(.9rem, 2vw, 1.4rem);
+}
+.projects-section .project-filters { margin-block: 1.15rem 1.4rem; }
+.projects-section .project-card { min-width: 0; border-radius: var(--radius-md); }
+.projects-section .project-thumbnail { aspect-ratio: 2 / 1; }
+.projects-section .project-thumbnail img { display: block; object-position: top center; }
+.projects-section .project-content { padding: clamp(.95rem, 1.5vw, 1.25rem); }
+.projects-section .project-top-meta { margin-bottom: .45rem; }
+.projects-section .project-title { font-size: clamp(1.05rem, 1.5vw, 1.2rem); }
+.projects-section .project-desc { margin-bottom: .8rem; }
+.projects-section .project-tags { margin-bottom: .85rem; }
+.projects-section .project-actions { flex-wrap: wrap; gap: .45rem; padding-top: .8rem; }
+
+@media (min-width: 1024px) {
+  .projects-section .projects-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+}
 
 @media (min-width: 769px) {
   .hero-grid {
     grid-template-columns: minmax(0, 1.2fr) minmax(0, 0.8fr);
     gap: clamp(1.5rem, 4vw, 3.75rem);
   }
+}
 
-  .projects-section [data-id="company-profile"] {
-    grid-column: 1 / -1;
+@media (max-width: 768px) {
+  .projects-section .projects-grid { grid-template-columns: minmax(0, 1fr); }
+  .projects-section .project-actions .btn { min-height: 44px; }
+
+  .services-section { padding-block: 3.5rem; }
+  .services-grid { grid-template-columns: minmax(0, 1fr); gap: .85rem; }
+  .service-card {
     display: grid;
-    grid-template-columns: minmax(0, 1.25fr) minmax(0, 1fr);
+    grid-template-columns: 2rem minmax(0, 1fr);
+    align-items: start;
+    gap: .5rem .7rem;
+    padding: 1rem;
+    border-radius: var(--radius-md);
   }
-
-  .projects-section [data-id="company-profile"] .project-thumbnail {
-    height: 100%;
-    min-height: 16rem;
-    border-bottom: 0;
-    border-right: 1px solid var(--border-color);
-  }
-
-  .projects-section [data-id="company-profile"] img {
-    position: absolute;
-    inset: 0;
-  }
+  .service-num { grid-row: 1; margin: 0; padding-top: .12rem; font-size: 1.4rem; }
+  .service-title, .service-desc, .service-meta { grid-column: 2; }
+  .service-title { margin: 0; font-size: 1rem; }
+  .service-desc { margin: 0; overflow-wrap: anywhere; }
+  .service-meta { padding-top: .55rem; color: var(--text-secondary); overflow-wrap: anywhere; }
 }
 
 @media (max-width: 768px) {

@@ -333,6 +333,7 @@ document.addEventListener('DOMContentLoaded', () => {
   const projectsGrid = document.getElementById('projects-grid');
   const filterBtns = document.querySelectorAll('.filter-btn');
   let activeProjectFilter = 'all';
+  let scrollObserver;
 
   function escapeProjectHtml(str) {
     return String(str || '')
@@ -355,6 +356,10 @@ document.addEventListener('DOMContentLoaded', () => {
   function renderProjects(filter = 'all') {
     activeProjectFilter = filter;
     if (!projectsGrid || !data.projects) return;
+
+    if (scrollObserver) {
+      projectsGrid.querySelectorAll('.project-card').forEach(card => scrollObserver.unobserve(card));
+    }
 
     const filtered = filter === 'all'
       ? data.projects
@@ -420,10 +425,10 @@ document.addEventListener('DOMContentLoaded', () => {
       `;
     }).join('');
 
-    // Trigger reveal classes
-    setTimeout(() => {
-      projectsGrid.querySelectorAll('.reveal-on-scroll').forEach(el => el.classList.add('revealed'));
-    }, 50);
+    // The initial cards are registered when the observer is set up below.
+    if (scrollObserver) {
+      projectsGrid.querySelectorAll('.project-card').forEach(card => scrollObserver.observe(card));
+    }
   }
 
   filterBtns.forEach(btn => {
@@ -635,60 +640,6 @@ document.addEventListener('DOMContentLoaded', () => {
   }
 
   // ==========================================
-  // 12. INTERACTIVE PLAYGROUND (SURFACE STUDIO)
-  // ==========================================
-  const sliderRadius = document.getElementById('slider-radius');
-  const sliderBlur = document.getElementById('slider-blur');
-  const sliderGlow = document.getElementById('slider-glow');
-  const demoCard = document.getElementById('demo-target-card');
-  const playgroundCode = document.getElementById('playground-code');
-  const copyCssBtn = document.getElementById('copy-css-btn');
-
-  function updatePlaygroundCard() {
-    if (!demoCard || !sliderRadius || !sliderBlur || !sliderGlow) return;
-    const r = sliderRadius.value;
-    const b = sliderBlur.value;
-    const g = sliderGlow.value;
-
-    const radVal = document.getElementById('val-radius');
-    const blurVal = document.getElementById('val-blur');
-    const glowVal = document.getElementById('val-glow');
-
-    if (radVal) radVal.textContent = r + 'px';
-    if (blurVal) blurVal.textContent = b + 'px';
-    if (glowVal) glowVal.textContent = g + 'px';
-
-    demoCard.style.borderRadius = r + 'px';
-    demoCard.style.backdropFilter = `blur(${b}px)`;
-    demoCard.style.webkitBackdropFilter = `blur(${b}px)`;
-    demoCard.style.boxShadow = `0 ${Math.round(g * 0.45)}px ${g}px rgba(0, 0, 0, 0.25), 0 0 0 1px rgba(212, 180, 131, ${Math.min(g / 120, 0.35).toFixed(2)})`;
-
-    if (playgroundCode) {
-      playgroundCode.textContent = `.card {
-  border-radius: ${r}px;
-  backdrop-filter: blur(${b}px);
-  box-shadow: 0 ${Math.round(g * 0.45)}px ${g}px rgba(0, 0, 0, 0.25);
-}`;
-    }
-  }
-
-  if (sliderRadius && sliderBlur && sliderGlow) {
-    [sliderRadius, sliderBlur, sliderGlow].forEach(s => {
-      s.addEventListener('input', updatePlaygroundCard);
-    });
-    updatePlaygroundCard();
-  }
-
-  if (copyCssBtn && playgroundCode) {
-    copyCssBtn.addEventListener('click', () => {
-      navigator.clipboard.writeText(playgroundCode.textContent).then(() => {
-        showToast('CSS Berhasil Disalin! 📋');
-        if (window.SoundFX) window.SoundFX.success();
-      });
-    });
-  }
-
-  // ==========================================
   // 14. COPY EMAIL & WHATSAPP
   // ==========================================
   const copyEmailBtn = document.getElementById('copy-email-btn');
@@ -802,7 +753,7 @@ document.addEventListener('DOMContentLoaded', () => {
     rootMargin: '0px 0px -40px 0px'
   };
 
-  const scrollObserver = new IntersectionObserver((entries, observer) => {
+  scrollObserver = new IntersectionObserver((entries, observer) => {
     entries.forEach(entry => {
       if (entry.isIntersecting) {
         entry.target.classList.add('revealed');
@@ -862,7 +813,6 @@ document.addEventListener('DOMContentLoaded', () => {
       { id: 'nav-tentang', group: 'Navigasi Cepat', title: 'Tentang Saya', desc: 'Perjalanan, filosofi kerja & riwayat karier', icon: '👤', badge: 'Navigasi', action: () => scrollToSection('tentang') },
       { id: 'nav-keahlian', group: 'Navigasi Cepat', title: 'Keahlian Teknis', desc: 'Tech stack frontend, backend & tools', icon: '🛠️', badge: 'Navigasi', action: () => scrollToSection('keahlian') },
       { id: 'nav-proyek', group: 'Navigasi Cepat', title: 'Portofolio Karya', desc: 'Daftar aplikasi & proyek unggulan', icon: '📂', badge: 'Navigasi', action: () => scrollToSection('proyek') },
-      { id: 'nav-playground', group: 'Navigasi Cepat', title: 'Interactive Lab', desc: 'Design tokens & surface visualizer', icon: '💎', badge: 'Demo', action: () => scrollToSection('playground') },
       { id: 'nav-kontak', group: 'Navigasi Cepat', title: 'Hubungi Saya', desc: 'Kirim formulir pesan & info kontak', icon: '✉️', badge: 'Navigasi', action: () => scrollToSection('kontak') }
     ];
 
