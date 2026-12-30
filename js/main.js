@@ -353,6 +353,11 @@ document.addEventListener('DOMContentLoaded', () => {
     return '';
   }
 
+  function publicProjects() {
+    const sample = /^(?:https?:\/\/)(?:www\.)?(?:example\.com(?:[/:?#]|$)|github\.com\/example(?:[/?#]|$))/i;
+    return (data.projects || []).filter(p => ![p.demoUrl, p.githubUrl].some(url => sample.test(String(url || '').trim())));
+  }
+
   function renderProjects(filter = 'all') {
     activeProjectFilter = filter;
     if (!projectsGrid || !data.projects) return;
@@ -361,9 +366,14 @@ document.addEventListener('DOMContentLoaded', () => {
       projectsGrid.querySelectorAll('.project-card').forEach(card => scrollObserver.unobserve(card));
     }
 
-    const filtered = filter === 'all'
-      ? data.projects
-      : data.projects.filter(p => p.category === filter);
+    const projects = publicProjects();
+    const categories = new Set(projects.map(p => p.category));
+    const filterGroup = document.querySelector('.project-filters');
+    if (filterGroup) filterGroup.hidden = categories.size < 2;
+    filterBtns.forEach(btn => {
+      btn.hidden = btn.dataset.filter !== 'all' && !categories.has(btn.dataset.filter);
+    });
+    const filtered = filter === 'all' ? projects : projects.filter(p => p.category === filter);
 
     if (filtered.length === 0) {
       projectsGrid.innerHTML = `
@@ -470,12 +480,12 @@ document.addEventListener('DOMContentLoaded', () => {
 
   window.openProjectModal = function(projectId) {
     if (!data.projects || !modalProjectDetails || !projectModalBackdrop) return;
-    const project = data.projects.find(p => p.id === projectId);
+    const project = publicProjects().find(p => p.id === projectId);
     if (!project) return;
 
     const safeTitle = escapeProjectHtml(project.title);
     const safeCategoryLabel = escapeProjectHtml(project.categoryLabel || project.category);
-    const safeHighlights = escapeProjectHtml(project.highlights || 'Arsitektur Siap Produksi');
+    const safeHighlights = escapeProjectHtml(project.highlights || '');
     const safeImg = escapeProjectHtml(sanitizeProjectUrl(project.image) || 'assets/images/projects/project-1.svg');
     const safeFullDesc = escapeProjectHtml(project.fullDescription || project.description);
     const safeDemoUrl = sanitizeProjectUrl(project.demoUrl);
@@ -492,9 +502,10 @@ document.addEventListener('DOMContentLoaded', () => {
         </div>
       </div>
 
-      <div style="border-radius: var(--radius-md); overflow: hidden; margin-bottom: 1.5rem; border: 1px solid var(--border-color); background: var(--bg-secondary);">
+      <figure style="margin: 0 0 1.5rem; border-radius: var(--radius-md); overflow: hidden; border: 1px solid var(--border-color); background: var(--bg-secondary);">
         <img src="${safeImg}" alt="${safeTitle}" style="width: 100%; height: auto; display: block;" />
-      </div>
+        <figcaption class="project-case-caption">Tampilan proyek: ${safeTitle}</figcaption>
+      </figure>
 
       <div style="margin-bottom: 1.5rem;">
         <h4 style="font-size: 1.05rem; margin-bottom: 0.5rem;">Tentang Proyek</h4>
@@ -642,6 +653,27 @@ document.addEventListener('DOMContentLoaded', () => {
   // ==========================================
   // 14. COPY EMAIL & WHATSAPP
   // ==========================================
+  const copyWhatsAppBtn = document.getElementById('copy-whatsapp-btn');
+  const whatsAppNumber = document.getElementById('contact-whatsapp-number');
+  if (copyWhatsAppBtn && whatsAppNumber) {
+    let copyFeedbackTimeout;
+    copyWhatsAppBtn.addEventListener('click', async () => {
+      const number = whatsAppNumber.textContent.trim().replace(/[^+\d]/g, '');
+      try {
+        await navigator.clipboard.writeText(number);
+      } catch {
+        showToast('Nomor WhatsApp tidak bisa disalin otomatis. Silakan salin nomornya secara manual.');
+        return;
+      }
+      showToast('Nomor WhatsApp berhasil disalin! 📋');
+      copyWhatsAppBtn.textContent = 'Tersalin! ✓';
+      clearTimeout(copyFeedbackTimeout);
+      copyFeedbackTimeout = setTimeout(() => {
+        copyWhatsAppBtn.textContent = 'Salin';
+      }, 2500);
+    });
+  }
+
   const copyEmailBtn = document.getElementById('copy-email-btn');
   if (copyEmailBtn) {
     copyEmailBtn.addEventListener('click', () => {
@@ -655,38 +687,6 @@ document.addEventListener('DOMContentLoaded', () => {
           copyEmailBtn.textContent = originalText;
         }, 2500);
       });
-    });
-  }
-
-  // ==========================================
-  // 15. CONTACT FORM SUBMISSION
-  // ==========================================
-  const contactForm = document.getElementById('contact-form');
-  if (contactForm) {
-    contactForm.addEventListener('submit', (e) => {
-      e.preventDefault();
-      const name = document.getElementById('contact-name').value.trim();
-      const email = document.getElementById('contact-email').value.trim();
-      const message = document.getElementById('contact-message').value.trim();
-      const submitBtn = contactForm.querySelector('button[type="submit"]');
-
-      if (!name || !email || !message) {
-        showToast('Mohon lengkapi semua kolom formulir.');
-        return;
-      }
-
-      // Emulate smooth submit
-      const origText = submitBtn.textContent;
-      submitBtn.disabled = true;
-      submitBtn.textContent = 'Mengirim Pesan... ⏳';
-
-      setTimeout(() => {
-        submitBtn.disabled = false;
-        submitBtn.textContent = origText;
-        contactForm.reset();
-        showToast(`Terima kasih, ${name}! Pesan Anda telah terkirim 🎉`);
-        if (window.SoundFX) window.SoundFX.success();
-      }, 1000);
     });
   }
 
@@ -813,12 +813,12 @@ document.addEventListener('DOMContentLoaded', () => {
       { id: 'nav-tentang', group: 'Navigasi Cepat', title: 'Tentang Saya', desc: 'Perjalanan, filosofi kerja & riwayat karier', icon: '👤', badge: 'Navigasi', action: () => scrollToSection('tentang') },
       { id: 'nav-keahlian', group: 'Navigasi Cepat', title: 'Keahlian Teknis', desc: 'Tech stack frontend, backend & tools', icon: '🛠️', badge: 'Navigasi', action: () => scrollToSection('keahlian') },
       { id: 'nav-proyek', group: 'Navigasi Cepat', title: 'Portofolio Karya', desc: 'Daftar aplikasi & proyek unggulan', icon: '📂', badge: 'Navigasi', action: () => scrollToSection('proyek') },
-      { id: 'nav-kontak', group: 'Navigasi Cepat', title: 'Hubungi Saya', desc: 'Kirim formulir pesan & info kontak', icon: '✉️', badge: 'Navigasi', action: () => scrollToSection('kontak') }
+      { id: 'nav-kontak', group: 'Navigasi Cepat', title: 'Hubungi Saya', desc: 'Email, WhatsApp, dan info kontak', icon: '✉️', badge: 'Navigasi', action: () => scrollToSection('kontak') }
     ];
 
     // Dynamic Projects from PORTFOLIO_DATA
     if (data.projects && Array.isArray(data.projects)) {
-      data.projects.forEach(proj => {
+      publicProjects().forEach(proj => {
         list.push({
           id: `proj-${proj.id}`,
           group: 'Proyek Unggulan',

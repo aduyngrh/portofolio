@@ -1297,7 +1297,7 @@ a.contact-val:hover {
   color: var(--text-primary);
 }
 
-.contact-form-card {
+.contact-action-card {
   background: var(--bg-card);
   border: 1px solid var(--border-color);
   border-radius: var(--radius-lg);
@@ -2003,7 +2003,7 @@ textarea.form-control {
   .timeline-box,
   .skill-category-card,
   .testimonial-card,
-  .contact-form-card {
+  .contact-action-card {
     padding: 1.4rem 1.2rem;
     border-radius: var(--radius-md);
   }
@@ -2213,3 +2213,8 @@ textarea.form-control {
     flex-shrink: 0;
   }
 }
+
+.contact-action-card p { margin: .6rem 0 1.25rem; color: var(--text-secondary); }
+.contact-actions { display: flex; flex-wrap: wrap; gap: .75rem; }
+.project-filters[hidden], .project-filters .filter-btn[hidden] { display: none; }
+.project-case-caption { padding: .65rem .85rem; color: var(--text-secondary); font-size: .85rem; }

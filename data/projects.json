@@ -7,11 +7,11 @@
       "title": "Photomatics Group — Company Profile",
       "category": "web",
       "categoryLabel": "Website Perusahaan",
-      "description": "Pengerjaan antarmuka website profil Photomatics Group (PT Pionir Pemoeda Berdikara).",
-      "fullDescription": "Kontribusi saya pada website profil Photomatics Group berfokus pada pengerjaan antarmuka (UI).",
+      "description": "Saya mengerjakan antarmuka website profil Photomatics Group.",
+      "fullDescription": "Website ini memperkenalkan PT Pionir Pemoeda Berdikara (Photomatics Group). Pada proyek ini saya mengerjakan antarmuka website, bukan backend. Tangkapan layar di atas memperlihatkan tampilan website yang dikerjakan.",
       "features": [],
       "techStack": [
-        "LARAVEL"
+        "Laravel"
       ],
       "image": "assets/images/projects/company-profile-sb1vw.png",
       "demoUrl": "https://photomatics.id/",

@@ -16,11 +16,14 @@
   <meta property="og:description" content="Merancang & membangun produk web yang cepat, bersih, dan nyaman digunakan.">
   <meta property="og:url" content="https://aduyngrh.github.io/portofolio/">
   <meta property="og:site_name" content="Portofolio Yudha Nugraha">
-  <meta property="og:image" content="https://aduyngrh.github.io/portofolio/assets/images/projects/project-1.svg">
+  <meta property="og:image" content="https://aduyngrh.github.io/portofolio/assets/images/social-preview.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="Yudha Nugraha dan cuplikan proyek Photomatics Group">
   <meta name="twitter:card" content="summary_large_image">
   <meta name="twitter:title" content="Yudha Nugraha — Software Engineer &amp; UI Designer">
   <meta name="twitter:description" content="Portofolio Yudha Nugraha sebagai Full-Stack Developer dan UI/UX Designer.">
-  <meta name="twitter:image" content="https://aduyngrh.github.io/portofolio/assets/images/projects/project-1.svg">
+  <meta name="twitter:image" content="https://aduyngrh.github.io/portofolio/assets/images/social-preview.png">
 
   <!-- Google Fonts: Plus Jakarta Sans, Instrument Serif & JetBrains Mono -->
   <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -317,8 +320,8 @@
       <div class="projects-top-bar reveal-on-scroll">
         <div class="section-header" style="margin-bottom: 0;">
           <span class="section-eyebrow">Karya Terpilih</span>
-          <h2 class="section-title">Proyek yang pernah saya bangun.</h2>
-          <p class="section-subtitle">Kumpulan studi kasus aplikasi web, platform SaaS, hingga sistem desain antarmuka.</p>
+          <h2 class="section-title">Proyek yang pernah saya kerjakan.</h2>
+          <p class="section-subtitle">Lihat hasil pekerjaan saya dan peran yang saya tangani di tiap proyek.</p>
         </div>
       </div>
 
@@ -405,8 +408,9 @@
             </div>
             <div class="contact-item-body">
               <div class="contact-label">WhatsApp</div>
-              <a href="https://wa.me/6281381639571?text=Halo%20Yudha,%20saya%20tertarik%20bekerja%20sama%20dengan%20Anda." target="_blank" rel="noopener noreferrer" class="contact-val">+62 813-8163-9571</a>
+              <a href="https://wa.me/6281381639571?text=Halo%20Yudha,%20saya%20tertarik%20bekerja%20sama%20dengan%20Anda." target="_blank" rel="noopener noreferrer" class="contact-val" id="contact-whatsapp-number">+62 813-8163-9571</a>
             </div>
+            <button type="button" class="copy-btn" id="copy-whatsapp-btn" aria-label="Salin nomor WhatsApp" title="Salin nomor WhatsApp">Salin</button>
           </div>
 
           <div class="contact-item">
@@ -430,36 +434,14 @@
           </div>
         </div>
 
-        <!-- Interactive Form -->
-        <div class="contact-form-card reveal-on-scroll delay-200">
-          <form id="contact-form">
-            <div class="form-row-2">
-              <div class="form-group">
-                <label for="contact-name" class="form-label">Nama Lengkap</label>
-                <input type="text" id="contact-name" class="form-control" placeholder="Rian Pratama" required>
-              </div>
-
-              <div class="form-group">
-                <label for="contact-email" class="form-label">Alamat Email</label>
-                <input type="email" id="contact-email" class="form-control" placeholder="rian@perusahaan.com" required>
-              </div>
-            </div>
-
-            <div class="form-group">
-              <label for="contact-subject" class="form-label">Topik Diskusi</label>
-              <input type="text" id="contact-subject" class="form-control" placeholder="Pengembangan Aplikasi Web / Tawaran Kerja" required>
-            </div>
-
-            <div class="form-group">
-              <label for="contact-message" class="form-label">Pesan</label>
-              <textarea id="contact-message" class="form-control" placeholder="Ceritakan singkat kebutuhan, tujuan proyek, atau jadwal diskusi..." required></textarea>
-            </div>
-
-            <button type="submit" class="btn btn-primary" style="width: 100%; padding: 0.9rem;">
-              <span>Kirim Pesan</span>
-              <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="22" y1="2" x2="11" y2="13"></line><polygon points="22 2 15 22 11 13 2 9 22 2"></polygon></svg>
-            </button>
-          </form>
+        <!-- Direct contact actions -->
+        <div class="contact-action-card reveal-on-scroll delay-200">
+          <h3>Mulai obrolan</h3>
+          <p>Ceritakan singkat kebutuhan atau tawaranmu lewat email atau WhatsApp.</p>
+          <div class="contact-actions">
+            <a class="btn btn-primary" href="mailto:yudhanugraha081@gmail.com">Kirim Email</a>
+            <a class="btn btn-secondary" href="https://wa.me/6281381639571">Buka WhatsApp</a>
+          </div>
         </div>
       </div>
     </div>
