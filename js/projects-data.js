@@ -53,6 +53,24 @@ const PORTFOLIO_DATA = {
 
   projects: [
     {
+    "id":  "company-profile",
+    "title":  "Photomatics Group — Company Profile",
+    "category":  "web",
+    "categoryLabel":  "Website Perusahaan",
+    "description":  "Saya mengerjakan antarmuka website profil Photomatics Group.",
+    "fullDescription":  "Website ini memperkenalkan PT Pionir Pemoeda Berdikara (Photomatics Group). Pada proyek ini saya mengerjakan antarmuka website, bukan backend. Tangkapan layar di atas memperlihatkan tampilan website yang dikerjakan.",
+    "features":  [
+
+                 ],
+    "techStack":  [
+                      "Laravel"
+                  ],
+    "image":  "assets/images/projects/company-profile-sb1vw.png",
+    "demoUrl":  "https://photomatics.id/",
+    "githubUrl":  "",
+    "highlights":  ""
+},
+    {
       id: "nexus-commerce",
       title: "Nexus Commerce - E-Commerce Platform Modern",
       category: "web",
